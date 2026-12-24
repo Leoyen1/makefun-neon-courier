@@ -8,8 +8,8 @@ export const DISTRICTS = [
   { id: "tech",    name: "Tech Park",    zh: "科技园",   x: 950,  y: 0,   w: 1150, h: 820,  color: "#2b6cb0", ground: "#5b6b7a", unlock: 0 },
   { id: "village", name: "Old Village",  zh: "城中村",   x: 2100, y: 0,   w: 1500, h: 820,  color: "#b7791f", ground: "#8a7355", unlock: 0 },
   { id: "port",    name: "Harbour Port", zh: "港口",     x: 0,    y: 820, w: 950,  h: 780,  color: "#6b46c1", ground: "#6e6a63", unlock: 250 },
-  { id: "bay",     name: "Bayfront",     zh: "海湾",     x: 950,  y: 820, w: 1150, h: 780,  color: "#0e7490", ground: "#7d8b8f", unlock: 0 },
-  { id: "bridge",  name: "Bridge Isle",  zh: "跨海大桥", x: 2100, y: 820, w: 1500, h: 1580, color: "#be185d", ground: "#7d8b8f", unlock: 400 },
+  { id: "bay",     name: "Bayfront",     zh: "海湾",     x: 950,  y: 820, w: 1750, h: 780,  color: "#0e7490", ground: "#93a8a4", unlock: 0 },
+  { id: "bridge",  name: "Bridge Isle",  zh: "跨海大桥", x: 2700, y: 820, w: 900,  h: 1580, color: "#be185d", ground: "#93a8a4", unlock: 400 },
 ];
 
 // Water: the bay across the south-east, plus the harbour basin in the port.
@@ -118,7 +118,7 @@ export function buildCity() {
     buildings.push({ x: 2160 + i * 200, y: 2260, w: 140, h: 86,
                      color: palettes.bridge[i % 3], tall: 14, district: "bridge" });
   }
-  return { buildings, trees };
+  return { buildings, trees: trees.filter(t => !buildings.some(b => t.x > b.x - 6 && t.x < b.x + b.w + 6 && t.y > b.y - 6 && t.y < b.y + b.h + 6)) };
 }
 
 export function districtAt(x, y) {
